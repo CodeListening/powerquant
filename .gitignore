@@ -1,0 +1,75 @@
+# =============================================================================
+# PowerQuant .gitignore
+# 原则：开源公共仓库，绝不入库凭证 / 过程文档 / 大文件 / 本地产物
+# =============================================================================
+
+# ---- Python ----
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+.Python
+.ruff_cache/
+.mypy_cache/
+
+# Build artifacts
+build/
+dist/
+*.whl
+
+# ---- uv ----
+.uv-cache/
+# uv.lock 必须入库（锁定依赖版本，保证 CI/复现一致）
+
+# ---- Virtual envs ----
+.venv/
+venv/
+env/
+
+# ---- IDE / Editor ----
+.vscode/
+.idea/
+.cursor/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ---- Test / coverage ----
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ---- Runtime output (charts, reports) ----
+output/
+*.png
+!docs/examples/**/*.png
+!src/powerquant/data/**/*.png
+
+# ---- Environment & secrets ----
+# .env 含 PQDS_API_KEY，绝不提交
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+secrets/
+
+# 爬虫 cookies（power-quant-data-server 数据采集用，本地不提交）
+cookies.json
+
+# ---- Logs ----
+*.log
+logs/
+
+# ---- AI 协作过程文档（不入库；用户向文档放 docs/） ----
+docs/superpowers/
+
+# ---- Claude / IDE 临时 ----
+.claude/.cache/

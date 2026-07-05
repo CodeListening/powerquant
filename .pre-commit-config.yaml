@@ -1,0 +1,53 @@
+# PowerQuant pre-commit hooks
+# 安装：pip install pre-commit && pre-commit install
+# 或：uv tool install pre-commit && pre-commit install
+# 手动全量跑：pre-commit run --all-files
+
+repos:
+  # ---- 通用：空白 / 行尾 / 合并冲突 / 私钥 ----
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+        args: [--maxkb=500]
+      - id: detect-private-key
+      - id: check-case-conflict
+      - id: mixed-line-ending
+        args: [--fix=lf]
+
+  # ---- Python: ruff check + format ----
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.5.7
+    hooks:
+      - id: ruff
+        args: [--check, --fix]
+        exclude: ^\.venv/|^output/
+      - id: ruff-format
+        exclude: ^\.venv/|^output/
+
+  # ---- 自定义：API key 检测（PowerQuant 特有） ----
+  - repo: local
+    hooks:
+      - id: check-no-pqds-apikey
+        name: 检查 pqds apikey 泄露（pk_ 前缀）
+        entry: bash -c 'if git diff --cached --name-only | xargs -r grep -lE "pk_[a-zA-Z0-9]{20,}" 2>/dev/null | grep -v -E "\.env\.example$|^\.env$" ; then echo "❌ 检测到 pqds apikey 泄露"; exit 1; fi'
+        language: system
+        pass_filenames: false
+        stages: [pre-commit]
+
+# 全局：跳过 venv / output / 缓存
+exclude: |
+  (?x)^(
+      \.venv/.*|
+      output/.*|
+      \.uv-cache/.*|
+      __pycache__/.*|
+      \.pytest_cache/.*|
+      \.ruff_cache/.*|
+      uv\.lock
+  )$

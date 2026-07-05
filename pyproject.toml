@@ -1,0 +1,44 @@
+[project]
+name = "powerquant"
+version = "0.1.0"
+description = "PowerQuant — Claude Code 投资分析技能包：股票/期货分析工作台"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28",
+    "pandas>=2.2",
+    "numpy>=2.0",
+    "statsmodels>=0.14",
+    "arch>=7.0",
+    "scipy>=1.13",
+    "matplotlib>=3.9",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "python-dotenv>=1.0",
+    "orjson>=3.10",
+]
+
+[project.scripts]
+powerquant = "powerquant.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/powerquant"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"
